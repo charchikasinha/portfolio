@@ -51,6 +51,9 @@ button{font:inherit;color:inherit}
 
 /* revealed home sheet */
 .home-sheet{position:relative;z-index:1;background:var(--paper);border-top:1px solid var(--ink);box-shadow:0 -12px 36px rgba(20,20,19,.06)}
+.sticky-nav{position:sticky;top:0;z-index:15;background:var(--paper);border-bottom:1px solid var(--rule)}
+.sticky-nav-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.sticky-nav .mark{font-size:20px}
 .home-sec{padding:64px 0;border-bottom:1px solid var(--rule)}
 .home-sec:last-of-type{border-bottom:0}
 .home-sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
@@ -63,6 +66,8 @@ button{font:inherit;color:inherit}
 .play-btn{display:inline-flex;align-items:center;padding:10px 16px;border:1px solid var(--pink-border);background:var(--pink);color:var(--pink-ink);transition:background .15s,color .15s}
 .play-btn:hover{background:var(--pink-ink);color:var(--paper);border-color:var(--pink-ink)}
 .status.prize{background:var(--pink);color:var(--pink-ink);border-color:var(--pink-border)}
+.prize-pill{display:inline-block;margin-bottom:14px;padding:4px 10px;background:var(--pink);color:var(--pink-ink);border:1px solid var(--pink-border);font-weight:500}
+.result-highlight{display:inline-block;padding:2px 8px;background:var(--pink);color:var(--pink-ink);border:1px solid var(--pink-border);font-size:18px;line-height:1.35}
 
 /* signals contact sheet */
 .sig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}

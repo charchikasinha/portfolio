@@ -12,16 +12,30 @@ export default function ProjectDetail({ p, crumb }: { p: Project; crumb: { href:
           <Link href={crumb.href} className="u">{crumb.label}</Link><span>/</span><span>{crumb.tail}</span>
         </div>
         <div className="ptitle">
+          {p.prize && p.status && (
+            <div className="prize-pill mono">★ {p.status.toUpperCase()}</div>
+          )}
           <h1>{p.title}</h1>
           <p>{pg.summary}</p>
         </div>
         <div className="meta mono">
-          {pg.facts.map(f => (
-            <div key={f.label}>
-              <span className="muted">{f.label}</span>
-              <span>{f.href ? <a className="u" href={f.href} target="_blank" rel="noopener noreferrer">{f.value}</a> : f.value}</span>
-            </div>
-          ))}
+          {pg.facts.map(f => {
+            const isResult = f.label.toLowerCase() === 'result';
+            return (
+              <div key={f.label} className={isResult ? 'meta-result' : undefined}>
+                <span className="muted">{f.label}</span>
+                <span>
+                  {f.href ? (
+                    <a className="u" href={f.href} target="_blank" rel="noopener noreferrer">{f.value}</a>
+                  ) : isResult ? (
+                    <span className="result-highlight">★ {f.value}</span>
+                  ) : (
+                    f.value
+                  )}
+                </span>
+              </div>
+            );
+          })}
         </div>
         <div className="hero">
           {pg.hero.kind === 'video' ? (

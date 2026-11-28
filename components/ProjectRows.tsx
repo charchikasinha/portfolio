@@ -20,7 +20,7 @@ export default function ProjectRows({ projects, previews }: { projects: Project[
                 {p.title}
                 {p.status && (
                   <span className={`status${p.prize ? ' prize' : ''}`}>
-                    {p.status.toUpperCase()}
+                    {p.prize ? `★ ${p.status.toUpperCase()}` : p.status.toUpperCase()}
                   </span>
                 )}
               </span>

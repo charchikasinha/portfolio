@@ -73,7 +73,6 @@ export const projects: Project[] = [
           kind: 'gallery',
           heading: 'Inside the tool',
           items: [
-            { src: '/projects/credit-cat/home.png', alt: 'Credit Cat homepage with plan preview and neutral positioning', caption: 'The homepage: plan preview and neutral positioning above the fold.' },
             { src: '/projects/credit-cat/plan.png', alt: 'Personalized 90-day plan dashboard', caption: 'The plan dashboard: first-card match, next step, and four collapsible tabs.' },
             { src: '/projects/credit-cat/scams.png', alt: 'Scam alerts tab with credit-freeze recovery steps', caption: 'Scam alerts: first-month warnings with direct Equifax, Experian, and TransUnion freeze steps.' },
             { src: '/projects/credit-cat/progress.png', alt: 'Credit score progress tracker with sample trajectory', caption: 'Progress tracker: score check-ins plotted against a custom goal.' },
@@ -101,7 +100,8 @@ export const projects: Project[] = [
     page: {
       summary: 'Previz you can direct — steer a live video model mid-shot, keep the takes that work, leave with a storyboard.',
       facts: [
-        { label: 'Context', value: 'Visko Orbis Online Challenge, Sep 2026 · 3rd prize' },
+        { label: 'Context', value: 'Visko Orbis Online Challenge, Sep 2026' },
+        { label: 'Result', value: '3rd prize' },
         { label: 'Role', value: 'Concept, product design, build' },
         { label: 'Built with', value: 'Claude · Orbis via Reactor SDK · Gemini · Next.js · Pen.dev' },
         { label: 'Code', value: 'GitHub ↗', href: 'https://github.com/charchikasinha/living-storyboard' },

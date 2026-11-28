@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import HomeCover from '@/components/HomeCover';
+import NavLinks from '@/components/NavLinks';
 import ProjectRows from '@/components/ProjectRows';
 import Footer from '@/components/Footer';
 import { signals } from '@/content/signals';
@@ -20,6 +21,15 @@ export default function Home() {
       <HomeCover signal={currentSignal} location={site.location} />
 
       <div id="home-work" className="home-sheet">
+        <header className="sticky-nav mono">
+          <div className="wrap sticky-nav-in">
+            <Link href="/" className="mark" style={{ letterSpacing: 0, textTransform: 'none' }}>
+              {site.name}
+            </Link>
+            <NavLinks />
+          </div>
+        </header>
+
         <div className="wrap">
           {/* 01 · Projects */}
           <section className="home-sec">
