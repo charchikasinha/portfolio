@@ -16,7 +16,12 @@ export default function NavLinks() {
   return (
     <nav className="nav" aria-label="Main">
       {LINKS.map(([href, label]) => (
-        <Link key={href} href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>
+        <Link
+          key={href}
+          href={href}
+          className={href === '/about' ? 'nav-about' : undefined}
+          aria-current={path.startsWith(href) ? 'page' : undefined}
+        >
           {href === '/signals' && <span className="dot nav-dot" aria-hidden="true" />}
           {label}
         </Link>

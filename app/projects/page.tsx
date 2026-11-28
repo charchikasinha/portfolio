@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProjectRows from '@/components/ProjectRows';
@@ -26,6 +27,12 @@ export default function ProjectsPage() {
           </div>
         </div>
         <ProjectRows projects={projects} previews={previews} />
+        <div className="proj-side-link mono">
+          <span className="muted">Visual &amp; editorial play</span>
+          <Link className="u" href="/creative/welkom-online">Welkom Online ↗</Link>
+          <span className="muted">·</span>
+          <Link className="u" href="/creative/cassets">Cassets ↗</Link>
+        </div>
       </main>
       <Footer />
     </>

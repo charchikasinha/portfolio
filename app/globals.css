@@ -27,6 +27,9 @@ button{font:inherit;color:inherit}
 .nav a{padding:6px 0;border-bottom:1px solid transparent}
 .nav a:hover{color:var(--muted)}
 .nav a[aria-current=page]{border-bottom-color:var(--ink)}
+.nav a.nav-about{color:#DB2777}
+.nav a.nav-about:hover{color:#9D174D}
+.nav a.nav-about[aria-current=page]{border-bottom-color:#DB2777}
 
 /* landing */
 .home-wrap{position:relative}
@@ -67,7 +70,7 @@ button{font:inherit;color:inherit}
 .play-btn:hover{background:var(--pink-ink);color:var(--paper);border-color:var(--pink-ink)}
 .status.prize{background:var(--pink);color:var(--pink-ink);border-color:var(--pink-border)}
 .prize-pill{display:inline-block;margin-bottom:14px;padding:4px 10px;background:var(--pink);color:var(--pink-ink);border:1px solid var(--pink-border);font-weight:500}
-.result-highlight{display:inline-block;padding:2px 8px;background:var(--pink);color:var(--pink-ink);border:1px solid var(--pink-border);font-size:18px;line-height:1.35}
+.result-star{color:#DB2777}
 
 /* signals contact sheet */
 .sig-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
@@ -81,9 +84,10 @@ button{font:inherit;color:inherit}
 .sig-card-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--rule);margin-top:auto}
 
 /* home play strip */
-.home-play{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px}
+.home-play{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;scroll-margin-top:72px}
 .home-play-sub{margin:10px 0 0;font-size:20px;line-height:1.4;color:var(--ink2)}
 .home-play-links{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.proj-side-link{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:20px}
 
 /* page head */
 .phead{padding:72px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--ink)}

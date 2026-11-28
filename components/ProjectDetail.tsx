@@ -28,7 +28,7 @@ export default function ProjectDetail({ p, crumb }: { p: Project; crumb: { href:
                   {f.href ? (
                     <a className="u" href={f.href} target="_blank" rel="noopener noreferrer">{f.value}</a>
                   ) : isResult ? (
-                    <span className="result-highlight">★ {f.value}</span>
+                    <><span className="result-star" aria-hidden="true">★</span> {f.value}</>
                   ) : (
                     f.value
                   )}

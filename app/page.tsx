@@ -44,6 +44,10 @@ export default function Home() {
               </div>
             </div>
             <ProjectRows projects={projects} previews={previews} />
+            <div className="proj-side-link mono">
+              <span className="muted">Also</span>
+              <a className="u" href="#home-play">Visual &amp; editorial play ↓</a>
+            </div>
           </section>
 
           {/* 02 · Signals (Neon Green) */}
@@ -83,7 +87,7 @@ export default function Home() {
           </section>
 
           {/* 03 · Creative / Play (Editorial Pink) */}
-          <section className="home-sec home-play">
+          <section id="home-play" className="home-sec home-play">
             <div>
               <div className="mono" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <span className="play-block">PLAY</span>
