@@ -14,7 +14,8 @@ export type Project = {
   title: string;
   meta: [string, string]; // two short metadata lines
   year: string;
-  status?: string; // e.g. 'In progress', 'Page coming'
+  status?: string; // e.g. '1st · Money Access', '3rd prize'
+  prize?: boolean; // renders status in pink prize block
   page?: {
     summary: string;
     facts: { label: string; value: string; href?: string }[];
@@ -25,11 +26,78 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'credit-cat',
+    title: 'Credit Cat',
+    meta: ['Fintech / Product', 'Positioning · Buildathon'],
+    year: '2026',
+    status: '1st · Money Access',
+    prize: true,
+    page: {
+      summary: 'A free 90-day plan that helps international students build US credit from zero — without selling them a card or asking for their bank login.',
+      facts: [
+        { label: 'Context', value: 'Ship It, Sell It Buildathon, UC Berkeley Haas, Nov 2026' },
+        { label: 'Result', value: 'Best Money Access Launch · 1st in track · 3rd-highest positioning' },
+        { label: 'Role', value: 'Product & build (Team Haa$$ie)' },
+        { label: 'Built with', value: 'Lovable · Claude' },
+        { label: 'Live demo', value: 'credit-compass-haas.lovable.app ↗', href: 'https://credit-compass-haas.lovable.app' },
+      ],
+      hero: { kind: 'image', src: '/projects/credit-cat/home.png', alt: 'Credit Cat homepage showing the 90-day plan preview and neutral positioning' },
+      sections: [
+        {
+          kind: 'text',
+          heading: 'Why I made it',
+          body: [
+            'When I moved to the US, a Sephora cashier offered me a store credit card. I thought it was a membership card and almost said yes, until my husband stepped in. Most international students don’t have someone decoding US money lingo for them. A friend lost her SSN to a fake landlord in her first month, and was later blindsided by an initial score dip. Twenty minutes before kickoff, I pivoted to Money Access.',
+          ],
+        },
+        {
+          kind: 'steps',
+          heading: 'How it works',
+          steps: [
+            { title: 'Four-question quiz + spending chips.', text: 'Captures SSN status, time in the US, existing bank, and real spending habits in under two minutes, with zero login.' },
+            { title: 'First-card match & next step.', text: 'Recommends a starting card type with a one-line rationale, an on-demand examples modal, and a “Why might my score dip?” explainer.' },
+            { title: 'Phased 90-day checklist & scam alerts.', text: 'Breaks habits into Week 1 through Month 6, pairs them with concrete first-month scam warnings (fake landlords, Zelle deposits), and lists free credit-freeze steps.' },
+            { title: 'My Cards & progress tracker.', text: 'Logging a new card recalculates your 30% utilization cap automatically, while /progress plots score check-ins against a custom goal.' },
+          ],
+        },
+        {
+          kind: 'steps',
+          heading: 'What I did',
+          steps: [
+            { title: 'Scoped and built in three hours.', text: 'Orchestrated Lovable with Claude to ship and test both desktop and mobile flows end-to-end, deliberately skipping bank logins and Plaid integrations.' },
+            { title: 'Rebuilt the hero around trust.', text: 'Caught that our v1 hero (three tilted credit cards) made us look like a card issuer. Replaced it with a plan preview, a custom Maneki-neko mascot, and “Free. We’re not a bank, and we don’t sell cards.”' },
+            { title: 'Shaped positioning and GTM.', text: 'Cut onboarding from six questions to four, folded the long page into tabbed cards, and anchored distribution around trusted university channels (finance faculty, FinTech Club, Berkeley International Office).' },
+          ],
+        },
+        {
+          kind: 'gallery',
+          heading: 'Inside the tool',
+          items: [
+            { src: '/projects/credit-cat/home.png', alt: 'Credit Cat homepage with plan preview and neutral positioning', caption: 'The homepage: plan preview and neutral positioning above the fold.' },
+            { src: '/projects/credit-cat/plan.png', alt: 'Personalized 90-day plan dashboard', caption: 'The plan dashboard: first-card match, next step, and four collapsible tabs.' },
+            { src: '/projects/credit-cat/scams.png', alt: 'Scam alerts tab with credit-freeze recovery steps', caption: 'Scam alerts: first-month warnings with direct Equifax, Experian, and TransUnion freeze steps.' },
+            { src: '/projects/credit-cat/progress.png', alt: 'Credit score progress tracker with sample trajectory', caption: 'Progress tracker: score check-ins plotted against a custom goal.' },
+          ],
+        },
+        {
+          kind: 'steps',
+          heading: 'What I learned',
+          steps: [
+            { title: 'Solve one problem and close every loose end.', text: 'Leaving out bank logins wasn’t a shortcut — in three hours, integrations would have created security and trust problems we couldn’t responsibly solve.' },
+            { title: 'The best positioning comes from the room.', text: 'During our pitch, we asked a room of international students if anyone had ever sat down to explain US credit to them. Not a single hand went up. That silence earned us the 3rd-highest positioning score of the night.' },
+            { title: 'Protect the live demo.', text: 'Ten minutes before judging, I tested a dark-mode hero, realized it broke our charcoal illustrations, and reverted cleanly. A stable live link beats last-minute polish.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: 'living-storyboard',
     title: 'Living Storyboard',
     meta: ['AI / Product', 'Real-time video'],
     year: '2026',
     status: '3rd prize',
+    prize: true,
     page: {
       summary: 'Previz you can direct — steer a live video model mid-shot, keep the takes that work, leave with a storyboard.',
       facts: [
@@ -95,6 +163,7 @@ export const projects: Project[] = [
     meta: ['AI / Rapid prototype', 'Satire · SF Tech Week'],
     year: '2026',
     status: '2nd place',
+    prize: true,
     page: {
       summary: 'Due diligence for baby names: run any name through a market-style forecast, pay to unlock more bad news, and never find one good enough.',
       facts: [
@@ -161,7 +230,6 @@ export const projects: Project[] = [
       ],
     },
   },
-  { slug: 'this-site', title: 'This site', meta: ['Web / Generative', 'Design & build'], year: '2026', status: 'In progress' },
   {
     slug: 'blue-jay',
     title: 'Blue Jay Eindhoven',

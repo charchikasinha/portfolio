@@ -31,7 +31,7 @@ export default function AboutPage() {
             <div className="bio">
               <p>I grew up aboard a merchant ship, docking in more than twenty countries before I was nine. Moving that often taught me to read new places quickly, and I’ve been crossing between worlds ever since.</p>
               <p>I studied data science and AI while keeping a long-running art practice. For three years I owned products at Plat4mation in Belgium — HR, research and public-sector platforms — and led AI adoption, while art-directing campaigns, identities and album covers on the side.</p>
-              <p>Now I’m at Berkeley Haas, working toward product roles where technology and taste meet.</p>
+              <p>Now I’m at Berkeley Haas, focused on product roles in consumer AI and creative tools.</p>
             </div>
             <div style={{ marginTop: 28 }}><ResumeLinks /></div>
           </div>
@@ -39,12 +39,15 @@ export default function AboutPage() {
 
         <section className="cp">
           <div>
-            <h2 className="mono">Creative practice</h2>
+            <h2 className="mono" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <span className="play-block">PLAY</span>
+              <span>Creative practice</span>
+            </h2>
             <p>Alongside product work I’ve art-directed campaigns, identities and album covers. It’s where my eye for detail comes from.</p>
-            <div className="mono" style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-              <Link className="u" href="/creative/welkom-online">Welkom Online →</Link>
-              <Link className="u" href="/creative/cassets">Cassets →</Link>
-              <a className="u" href={site.links.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a>
+            <div className="mono" style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+              <Link className="play-btn" href="/creative/welkom-online">Welkom Online ↗</Link>
+              <Link className="play-btn" href="/creative/cassets">Cassets ↗</Link>
+              <a className="play-btn" href={site.links.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a>
             </div>
           </div>
           <div className="covers">
@@ -61,12 +64,6 @@ export default function AboutPage() {
           {facts.map(([k, v]) => (
             <div key={k}><span className="muted">{k}</span><span>{v}</span></div>
           ))}
-          <div>
-            <span className="muted">Contact</span>
-            <span>
-              {site.email ? <a className="u" href={`mailto:${site.email}`}>{site.email}</a> : '[email]'} · <a className="u" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </span>
-          </div>
         </div>
       </main>
       <Footer />

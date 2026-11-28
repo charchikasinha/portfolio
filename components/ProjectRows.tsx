@@ -18,7 +18,11 @@ export default function ProjectRows({ projects, previews }: { projects: Project[
               <span className="n">{n}</span>
               <span className="t">
                 {p.title}
-                {p.status && <span className="status">{p.status.toUpperCase()}</span>}
+                {p.status && (
+                  <span className={`status${p.prize ? ' prize' : ''}`}>
+                    {p.status.toUpperCase()}
+                  </span>
+                )}
               </span>
               <span className="m">{p.meta[0]}<br />{p.meta[1]}</span>
               <span className="y">{p.year}</span>
