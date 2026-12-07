@@ -314,3 +314,4 @@ button{font:inherit;color:inherit}
 .markwrap .sub{font-size:clamp(11px,.9vw,12.5px)}
 .top .nav{font-size:clamp(12px,.95vw,13px)}
 .landfoot{font-size:clamp(12px,1vw,14px)}
+.sig-link{margin:18px 0 22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}

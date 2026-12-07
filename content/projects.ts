@@ -91,6 +91,71 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: 'gemini-berkeley',
+    title: 'Gemini × Berkeley',
+    meta: ['AI / Product', 'Side build · Antigravity'],
+    year: '2026',
+    page: {
+      summary: 'Two things I built with Google Antigravity after Google brought Gemini to Berkeley: a map of everything around Gemini for students, and a walkable 3D twin of Google’s Gradient Canopy visitor center.',
+      facts: [
+        { label: 'Context', value: 'Gemini × Berkeley session, UC Berkeley Haas, Dec 2026' },
+        { label: 'Role', value: 'Product & build (solo)' },
+        { label: 'Built with', value: 'Google Antigravity' },
+        { label: 'Time', value: 'About half a day, on and off' },
+        { label: '3D twin', value: 'Walk through it ↗', href: 'https://charchikasinha.github.io/google-beyond/' },
+        { label: 'Product map', value: 'Draft v0.5, link coming once it’s been checked' },
+      ],
+      hero: { kind: 'image', src: '/projects/gemini-berkeley/map.jpg', alt: 'The Gemini Ecosystem Canvas: tools grouped into neighbourhoods and joined to Gemini by strings' },
+      sections: [
+        {
+          kind: 'text',
+          heading: 'Why I made it',
+          body: [
+            'At the session it was clear that most students hear “Gemini” and think of the chat box. Canvas, Gemini Notebook, Gemini in Workspace and the developer tools all live in different places, so people don’t even know what exists, let alone when to use it. I suggested a product map to the Google team in the room. Then I went home and built one, and got a little carried away with a second build too.',
+          ],
+        },
+        {
+          kind: 'steps',
+          heading: 'What’s in it',
+          steps: [
+            { title: 'Tools grouped by where they live.', text: 'Modes inside the Gemini app, standalone apps like Gemini Notebook, Gemini built into Workspace, Chrome and Search, a creative studio, and the tools for building and coding.' },
+            { title: 'Strings, not lists.', text: 'Every tool hangs off Gemini by a string, and dotted strings show how tools hand work to each other. Drag a card and the strings stretch with it.' },
+            { title: 'Student workflows.', text: 'Pick Midterm Cram, Research Paper, CS / Hackathon and more, and a numbered path lights up across the tools you would actually use, step by step.' },
+            { title: 'Which account?', text: 'A small corner that decodes the biggest campus confusion: the @berkeley.edu account versus a personal student plan.' },
+            { title: 'Google Polish Notes.', text: 'A toggle that flags the details I wasn’t sure about, so the Google team can confirm them before the map goes to students.' },
+            { title: 'A walkable 3D twin.', text: 'Gradient Canopy’s solar roof, the store, the café, The Huddle and the public art, with walk, drone and guided-tour modes, right in the browser.' },
+          ],
+        },
+        {
+          kind: 'steps',
+          heading: 'What I did',
+          steps: [
+            { title: 'Started from a gap I saw in the room.', text: 'The first version was a list. I pushed for something visual instead: a canvas you can scroll and explore, with every part joined by strings.' },
+            { title: 'Directed the AI, then switched it up.', text: 'Started with Antigravity’s agent swarm, then switched models as the builds grew, and kept giving feedback to change things and add interactive pieces.' },
+            { title: 'Brought what the AI couldn’t know.', text: 'I collected the reference photos myself, and since I’ve been to the visitor center, I knew what needed to change to match the real place.' },
+          ],
+        },
+        {
+          kind: 'gallery',
+          heading: 'Inside the builds',
+          items: [
+            { src: '/projects/gemini-berkeley/workflow.jpg', alt: 'The Midterm Cram workflow lit up as a numbered path across three tools', caption: 'Midterm Cram: a numbered path from Gemini Notebook to Guided Learning to Gemini Live.' },
+            { src: '/projects/gemini-berkeley/canopy.jpg', alt: 'Aerial view of the 3D Gradient Canopy twin with its scalloped solar roof and plaza', caption: 'The 3D twin of Gradient Canopy, with the solar roof, plaza and public art.' },
+            { src: '/projects/gemini-berkeley/orb.jpg', alt: 'A white 3D model of the sculpture The Orb', caption: 'My model of The Orb by Marc Fornes / THEVERYMANY, one of the art pieces you can inspect.' },
+          ],
+        },
+        {
+          kind: 'steps',
+          heading: 'What I learned',
+          steps: [
+            { title: 'Powerful, but not on autopilot.', text: 'Antigravity is clearly very powerful. Even with so much open data out there, from photos to map views, the builds still needed someone to step in and steer.' },
+            { title: 'That’s where I add value.', text: 'Knowing the real place, choosing what mattered for students and spotting what was off: that is the part I brought as a PM and creator, and it was the exciting part.' },
+          ],
+        },
+      ],
+    },
+  },
+  {
     slug: 'living-storyboard',
     title: 'Living Storyboard',
     meta: ['AI / Product', 'Real-time video'],
