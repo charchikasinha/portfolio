@@ -16,6 +16,18 @@ export type Signal = {
 
 export const signals: Signal[] = [
   {
+    id: '005',
+    title: 'Antigravity',
+    place: 'Gemini × Berkeley',
+    date: '04.12.26',
+    thought: "Google brought Gemini to Berkeley. I went home and got a little carried away with Antigravity: a map of everything around Gemini for Haas students, and a walkable 3D twin of Google's Gradient Canopy.",
+    kind: 'Session / Build',
+    link: { label: 'Walk through Gradient Canopy', href: 'https://charchikasinha.github.io/google-beyond/' },
+    image: '/signals/005.jpg',
+    ink: 'mono',
+    density: 160,
+  },
+  {
     id: '004',
     title: 'Storyverse',
     place: 'Fig AI Design Makeathon',
