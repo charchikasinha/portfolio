@@ -102,10 +102,10 @@ export const projects: Project[] = [
         { label: 'Role', value: 'Product & build (solo)' },
         { label: 'Built with', value: 'Google Antigravity' },
         { label: 'Time', value: 'About half a day, on and off' },
-        { label: '3D twin', value: 'Walk through it ↗', href: 'https://charchikasinha.github.io/google-beyond/' },
+        { label: '3D twin', value: 'Experience it ↗', href: 'https://charchikasinha.github.io/google-beyond/' },
         { label: 'Product map', value: 'Draft v0.5, link coming once it’s been checked' },
       ],
-      hero: { kind: 'image', src: '/projects/gemini-berkeley/map.jpg', alt: 'The Gemini Ecosystem Canvas: tools grouped into neighbourhoods and joined to Gemini by strings' },
+      hero: { kind: 'image', src: '/projects/gemini-berkeley/canopy-hero.jpg', alt: 'Aerial view of the 3D Gradient Canopy twin: the scalloped solar roof, the plaza and The Orb' },
       sections: [
         {
           kind: 'text',
@@ -139,8 +139,8 @@ export const projects: Project[] = [
           kind: 'gallery',
           heading: 'Inside the builds',
           items: [
+            { src: '/projects/gemini-berkeley/map.jpg', alt: 'The Gemini Ecosystem Canvas: tools grouped into neighbourhoods and joined to Gemini by strings', caption: 'The product map: every tool grouped by where it lives, joined to Gemini by strings.' },
             { src: '/projects/gemini-berkeley/workflow.jpg', alt: 'The Midterm Cram workflow lit up as a numbered path across three tools', caption: 'Midterm Cram: a numbered path from Gemini Notebook to Guided Learning to Gemini Live.' },
-            { src: '/projects/gemini-berkeley/canopy.jpg', alt: 'Aerial view of the 3D Gradient Canopy twin with its scalloped solar roof and plaza', caption: 'The 3D twin of Gradient Canopy, with the solar roof, plaza and public art.' },
             { src: '/projects/gemini-berkeley/orb.jpg', alt: 'A white 3D model of the sculpture The Orb', caption: 'My model of The Orb by Marc Fornes / THEVERYMANY, one of the art pieces you can inspect.' },
           ],
         },
