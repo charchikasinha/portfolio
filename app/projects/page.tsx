@@ -14,6 +14,7 @@ export default function ProjectsPage() {
     const h = p.page?.hero;
     if (h?.kind === 'image') previews[p.slug] = h.src;
     else if (h?.kind === 'video' && h.poster) previews[p.slug] = h.poster;
+    else if (h?.kind === 'split') previews[p.slug] = h.preview ?? h.items[0]?.src;
   }
   return (
     <>

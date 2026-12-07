@@ -23,7 +23,7 @@ export type Project = {
     hero:
       | { kind: 'video'; caption: string; src?: string; poster?: string }
       | { kind: 'image'; src: string; alt: string }
-      | { kind: 'split'; items: { src: string; alt: string; label: string; href: string }[] };
+      | { kind: 'split'; preview?: string; items: { src: string; alt: string; label: string; href: string }[] };
     sections: Section[];
   };
 };
@@ -111,6 +111,7 @@ export const projects: Project[] = [
       ],
       hero: {
         kind: 'split',
+        preview: '/projects/gemini-berkeley/canopy-hero.jpg',
         items: [
           { src: '/projects/gemini-berkeley/map.jpg', alt: 'The Gemini Ecosystem Canvas: tools grouped into neighbourhoods and joined to Gemini by strings', label: '01 Gemini Map', href: '#part-01' },
           { src: '/projects/gemini-berkeley/canopy-hero.jpg', alt: 'Aerial view of the 3D Gradient Canopy twin: the scalloped solar roof, the plaza and The Orb', label: '02 Gradient Canopy', href: '#part-02' },
