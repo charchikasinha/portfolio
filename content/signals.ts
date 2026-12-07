@@ -25,7 +25,7 @@ export const signals: Signal[] = [
     link: { label: 'Walk through Gradient Canopy', href: 'https://charchikasinha.github.io/google-beyond/' },
     image: '/signals/005.jpg',
     ink: 'mono',
-    density: 160,
+    density: 120,
   },
   {
     id: '004',
