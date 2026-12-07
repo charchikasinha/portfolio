@@ -1,0 +1,103 @@
+'use client';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import DotArt from '@/components/DotArt';
+import { signals } from '@/content/signals';
+
+const inkName = { mono: 'Mono', signal: 'Signal ink', photo: 'Photo colour' } as const;
+
+// Signals as a grid of small dot reliefs. Clicking one opens it in the centre
+// (live, drag to turn) with its details, while the grid blurs behind it.
+// Each open signal has its own link: /signals#005.
+export default function SignalsGallery() {
+  const [openId, setOpenId] = useState<string | null>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const idx = openId ? signals.findIndex(s => s.id === openId) : -1;
+  const s = idx >= 0 ? signals[idx] : null;
+
+  // Open from the address (#005) on load, and follow the back button.
+  useEffect(() => {
+    const sync = () => {
+      const h = window.location.hash.replace('#', '');
+      setOpenId(signals.some(x => x.id === h) ? h : null);
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, []);
+
+  const open = (id: string) => { window.location.hash = id; };
+  const close = useCallback(() => {
+    history.replaceState(null, '', window.location.pathname);
+    setOpenId(null);
+  }, []);
+  const step = useCallback((d: number) => {
+    if (idx < 0) return;
+    const next = signals[(idx + d + signals.length) % signals.length];
+    history.replaceState(null, '', `#${next.id}`);
+    setOpenId(next.id);
+  }, [idx]);
+
+  useEffect(() => {
+    if (!s) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') step(1);
+      else if (e.key === 'ArrowLeft') step(-1);
+    };
+    window.addEventListener('keydown', key);
+    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', key); };
+  }, [s, close, step]);
+
+  return (
+    <>
+      <div className={`sig-icons${s ? ' is-blurred' : ''}`} aria-hidden={s ? true : undefined}>
+        {signals.map((x, i) => (
+          <button key={x.id} type="button" className={`sig-icon${i === 0 ? ' current' : ''}`} onClick={() => open(x.id)} aria-label={`Open signal ${x.id}: ${x.title}`}>
+            <DotArt className="sig-icon-canvas" src={x.image} ink={x.ink} inkColor={x.inkColor} density={Math.min(x.density ?? 92, 80)} label={`Signal ${x.id}: ${x.title}`} />
+            <span className="sig-icon-meta mono">
+              <span><span className={`dot${i === 0 ? ' pulse' : ''}`} />{x.id}</span>
+              <span className="muted">{x.date}</span>
+            </span>
+            <span className="sig-icon-title">{x.title}</span>
+          </button>
+        ))}
+      </div>
+
+      {s && (
+        <div className="sig-overlay" role="dialog" aria-modal="true" aria-label={`Signal ${s.id}: ${s.title}`} onClick={e => { if (e.target === e.currentTarget) close(); }}>
+          <div className="sig-panel">
+            <button ref={closeRef} type="button" className="sig-close mono" onClick={close} aria-label="Close">Close ×</button>
+            <div className="sigpage sig-panel-body">
+              <DotArt key={s.id} src={s.image} ink={s.ink} inkColor={s.inkColor} density={s.density} label={`Signal ${s.id}: ${s.title}, as a field of dots you can drag to turn.`} />
+              <div>
+                <div className="mono" style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <span className="dot" />{idx === 0 ? 'Current Signal' : 'Signal'} / {s.id}
+                </div>
+                <h2 className="sig-panel-title">{s.title}</h2>
+                <div className="mono muted">{s.place} — {s.date}</div>
+                <p className="thought">{s.thought}</p>
+                {s.link && (s.link.href.startsWith('http')
+                  ? <a className="mono play-btn sig-link" href={s.link.href} target="_blank" rel="noopener noreferrer">{s.link.label} ↗</a>
+                  : <Link className="mono play-btn sig-link" href={s.link.href}>{s.link.label} →</Link>)}
+                <div className="kv mono">
+                  <span className="muted">Kind</span><span>{s.kind}</span>
+                  <span className="muted">Ink</span><span><span className="swatch" style={{ background: s.ink === 'signal' ? s.inkColor ?? '#9E3B26' : '#141413' }} />{inkName[s.ink]}</span>
+                  <span className="muted">Render</span><span>Dot relief, drag to turn</span>
+                </div>
+                <div className="sig-steps mono">
+                  <button type="button" onClick={() => step(-1)}>← Prev</button>
+                  <span className="muted">{idx + 1} / {signals.length}</span>
+                  <button type="button" onClick={() => step(1)}>Next →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
