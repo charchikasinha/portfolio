@@ -105,7 +105,7 @@ export const projects: Project[] = [
         { label: 'Context', value: 'Gemini × Berkeley session, UC Berkeley Haas, Dec 2026' },
         { label: 'Role', value: 'Product & build (solo)' },
         { label: 'Built with', value: 'Google Antigravity' },
-        { label: 'Time', value: 'About half a day, on and off' },
+        { label: 'Time', value: 'About a day, on and off' },
         { label: '3D twin', value: 'Experience it ↗', href: 'https://charchikasinha.github.io/google-beyond/' },
         { label: 'Product map', value: 'Draft v0.5, link coming once it’s been checked' },
       ],
@@ -180,7 +180,7 @@ export const projects: Project[] = [
           kind: 'steps',
           heading: 'How I worked',
           steps: [
-            { title: 'About half a day, on and off.', text: 'Both builds came together in Google Antigravity.' },
+            { title: 'About a day, on and off.', text: 'Both builds came together in Google Antigravity.' },
             { title: 'Directed the AI, then switched it up.', text: 'Started with Antigravity’s agent swarm, then switched models as the builds grew, and kept steering with feedback.' },
           ],
         },
@@ -189,6 +189,7 @@ export const projects: Project[] = [
           heading: 'What I learned',
           steps: [
             { title: 'Powerful, but not on autopilot.', text: 'Antigravity is clearly very powerful. Even with so much open data out there, from photos to map views, the builds still needed someone to step in and steer.' },
+            { title: 'It fixed what I thought I had to live with.', text: 'The 3D twin used to be slow, and I assumed that came with something this big. I just asked it to make it faster, and it optimised wherever it needed to without losing any quality. That was new for me.' },
             { title: 'That’s where I add value.', text: 'Knowing the real place, choosing what mattered for students and spotting what was off: that is the part I brought as a PM and creator, and it was the exciting part.' },
           ],
         },
