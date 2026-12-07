@@ -47,12 +47,32 @@ export default function ProjectDetail({ p, crumb }: { p: Project; crumb: { href:
             ) : (
               <div className="video"><div className="play" aria-hidden="true">▶</div><span className="mono">{pg.hero.caption}</span></div>
             )
+          ) : pg.hero.kind === 'split' ? (
+            <div className="split-hero">
+              {pg.hero.items.map(it => (
+                <a key={it.href} href={it.href} className="split-item">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={it.src} alt={it.alt} />
+                  <span className="mono">{it.label} ↓</span>
+                </a>
+              ))}
+            </div>
           ) : (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={pg.hero.src} alt={pg.hero.alt} style={{ width: '100%', border: '1px solid var(--ink)' }} />
           )}
         </div>
-        {pg.sections.map(s => s.kind === 'gallery' ? (
+        {pg.sections.map(s => s.kind === 'part' ? (
+          <section className="part" id={s.id} key={s.id}>
+            <div className="part-head">
+              <span className="mono muted">Part {s.n}</span>
+              <h2>{s.heading}</h2>
+              {s.link && <a className="mono play-btn" href={s.link.href} target="_blank" rel="noopener noreferrer">{s.link.label} ↗</a>}
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {s.image && <img src={s.image.src} alt={s.image.alt} style={{ width: '100%', border: '1px solid var(--ink)', display: 'block' }} />}
+          </section>
+        ) : s.kind === 'gallery' ? (
           <section className="gsec" key={s.heading}>
             <h2 className="mono" style={{ margin: '0 0 24px', fontWeight: 500 }}>{s.heading}</h2>
             <Gallery items={s.items} aspect={s.aspect} />

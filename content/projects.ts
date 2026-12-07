@@ -6,7 +6,8 @@ export type Section =
   | { kind: 'steps'; heading: string; steps: { title: string; text: string }[] }
   | { kind: 'artifacts'; heading: string; items: { label: string; placeholder?: string; diagram?: 'takes-tree'; image?: string }[] }
   | { kind: 'gallery'; heading: string; aspect?: string; items: { src: string; caption: string; alt: string; video?: boolean; poster?: string }[] }
-  | { kind: 'youtube'; heading: string; id: string; start?: number; end?: number; caption: string };
+  | { kind: 'youtube'; heading: string; id: string; start?: number; end?: number; caption: string }
+  | { kind: 'part'; id: string; n: string; heading: string; image?: { src: string; alt: string }; link?: { label: string; href: string } };
 
 export type Project = {
   slug: string;
@@ -19,7 +20,10 @@ export type Project = {
   page?: {
     summary: string;
     facts: { label: string; value: string; href?: string }[];
-    hero: { kind: 'video'; caption: string; src?: string; poster?: string } | { kind: 'image'; src: string; alt: string };
+    hero:
+      | { kind: 'video'; caption: string; src?: string; poster?: string }
+      | { kind: 'image'; src: string; alt: string }
+      | { kind: 'split'; items: { src: string; alt: string; label: string; href: string }[] };
     sections: Section[];
   };
 };
@@ -105,15 +109,22 @@ export const projects: Project[] = [
         { label: '3D twin', value: 'Experience it ↗', href: 'https://charchikasinha.github.io/google-beyond/' },
         { label: 'Product map', value: 'Draft v0.5, link coming once it’s been checked' },
       ],
-      hero: { kind: 'image', src: '/projects/gemini-berkeley/canopy-hero.jpg', alt: 'Aerial view of the 3D Gradient Canopy twin: the scalloped solar roof, the plaza and The Orb' },
+      hero: {
+        kind: 'split',
+        items: [
+          { src: '/projects/gemini-berkeley/map.jpg', alt: 'The Gemini Ecosystem Canvas: tools grouped into neighbourhoods and joined to Gemini by strings', label: '01 Gemini Map', href: '#part-01' },
+          { src: '/projects/gemini-berkeley/canopy-hero.jpg', alt: 'Aerial view of the 3D Gradient Canopy twin: the scalloped solar roof, the plaza and The Orb', label: '02 Gradient Canopy', href: '#part-02' },
+        ],
+      },
       sections: [
         {
           kind: 'text',
           heading: 'Why I made it',
           body: [
-            'At the session it was clear that most students hear “Gemini” and think of the chat box. Canvas, Gemini Notebook, Gemini in Workspace and the developer tools all live in different places, so people don’t even know what exists, let alone when to use it. I suggested a product map to the Google team in the room. Then I went home and built one, and got a little carried away with a second build too.',
+            'At the session it was clear that most students hear “Gemini” and think of the chat box. Canvas, Gemini Notebook, Gemini in Workspace and the developer tools all live in different places, so people don’t even know what exists, let alone when to use it. I suggested a product map to the Google team in the room. Then I went home and built one, and got a little carried away with a second build.',
           ],
         },
+        { kind: 'part', id: 'part-01', n: '01', heading: 'The Gemini Map', image: { src: '/projects/gemini-berkeley/map.jpg', alt: 'The full Gemini Ecosystem Canvas' } },
         {
           kind: 'steps',
           heading: 'What’s in it',
@@ -123,25 +134,54 @@ export const projects: Project[] = [
             { title: 'Student workflows.', text: 'Pick Midterm Cram, Research Paper, CS / Hackathon and more, and a numbered path lights up across the tools you would actually use, step by step.' },
             { title: 'Which account?', text: 'A small corner that decodes the biggest campus confusion: the @berkeley.edu account versus a personal student plan.' },
             { title: 'Google Polish Notes.', text: 'A toggle that flags the details I wasn’t sure about, so the Google team can confirm them before the map goes to students.' },
-            { title: 'A walkable 3D twin.', text: 'Gradient Canopy’s solar roof, the store, the café, The Huddle and the public art, with walk, drone and guided-tour modes, right in the browser.' },
           ],
         },
         {
-          kind: 'steps',
-          heading: 'What I did',
-          steps: [
-            { title: 'Started from a gap I saw in the room.', text: 'The first version was a list. I pushed for something visual instead: a canvas you can scroll and explore, with every part joined by strings.' },
-            { title: 'Directed the AI, then switched it up.', text: 'Started with Antigravity’s agent swarm, then switched models as the builds grew, and kept giving feedback to change things and add interactive pieces.' },
-            { title: 'Brought what the AI couldn’t know.', text: 'I collected the reference photos myself, and since I’ve been to the visitor center, I knew what needed to change to match the real place.' },
+          kind: 'text',
+          heading: 'How it took shape',
+          body: [
+            'The first version was a list. I pushed for something visual instead: a canvas you can scroll and explore, with every part joined by strings, because that is how the tools actually connect.',
+            'It’s a draft for now. I’ve shared it with the Google team for a quick accuracy check before it goes out to Haas students.',
           ],
         },
         {
           kind: 'gallery',
-          heading: 'Inside the builds',
+          heading: 'A student workflow',
           items: [
-            { src: '/projects/gemini-berkeley/map.jpg', alt: 'The Gemini Ecosystem Canvas: tools grouped into neighbourhoods and joined to Gemini by strings', caption: 'The product map: every tool grouped by where it lives, joined to Gemini by strings.' },
             { src: '/projects/gemini-berkeley/workflow.jpg', alt: 'The Midterm Cram workflow lit up as a numbered path across three tools', caption: 'Midterm Cram: a numbered path from Gemini Notebook to Guided Learning to Gemini Live.' },
+          ],
+        },
+        { kind: 'part', id: 'part-02', n: '02', heading: 'The Gradient Canopy Twin', image: { src: '/projects/gemini-berkeley/canopy-hero.jpg', alt: 'Aerial view of the 3D Gradient Canopy twin' }, link: { label: 'Experience it', href: 'https://charchikasinha.github.io/google-beyond/' } },
+        {
+          kind: 'steps',
+          heading: 'What’s in it',
+          steps: [
+            { title: 'The solar canopy.', text: 'Gradient Canopy’s scalloped “dragonscale” roof, with its clerestory windows.' },
+            { title: 'Inside and around.', text: 'The walk-in Google Store, Café @ Mountain View, The Huddle and the plaza.' },
+            { title: 'Public art you can inspect.', text: 'Click a sculpture to see it on its own and turn it around.' },
+            { title: 'Three ways to explore.', text: 'Walk it, fly over it as a drone, or take the guided tour, right in the browser.' },
+          ],
+        },
+        {
+          kind: 'text',
+          heading: 'Making it real',
+          body: [
+            'I collected the reference photos myself. And since I’ve been to the visitor center, I knew what needed to change to match the real place, so I kept giving feedback and adding interactive pieces until it felt right.',
+          ],
+        },
+        {
+          kind: 'gallery',
+          heading: 'Up close',
+          items: [
             { src: '/projects/gemini-berkeley/orb.jpg', alt: 'A white 3D model of the sculpture The Orb', caption: 'My model of The Orb by Marc Fornes / THEVERYMANY, one of the art pieces you can inspect.' },
+          ],
+        },
+        {
+          kind: 'steps',
+          heading: 'How I worked',
+          steps: [
+            { title: 'About half a day, on and off.', text: 'Both builds came together in Google Antigravity.' },
+            { title: 'Directed the AI, then switched it up.', text: 'Started with Antigravity’s agent swarm, then switched models as the builds grew, and kept steering with feedback.' },
           ],
         },
         {
