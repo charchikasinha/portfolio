@@ -20,7 +20,7 @@ export const signals: Signal[] = [
     title: 'Antigravity',
     place: 'Gemini × Berkeley',
     date: '04.12.26',
-    thought: "Google brought Gemini to Berkeley. I went home and got a little carried away with Antigravity: a map of everything around Gemini for Haas students, and a walkable 3D twin of Google's Gradient Canopy.",
+    thought: "Google brought Gemini to Berkeley. I went home and got a little carried away with Antigravity: a map of everything around Gemini for Haas students, and a walkable 3D twin of Google's Gradient Canopy. (Pictured: my model of The Orb by Marc Fornes / THEVERYMANY.)",
     kind: 'Session / Build',
     link: { label: 'Walk through Gradient Canopy', href: 'https://charchikasinha.github.io/google-beyond/' },
     image: '/signals/005.jpg',
