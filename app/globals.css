@@ -371,3 +371,15 @@ button{font:inherit;color:inherit}
   .sig-panel-title{font-size:44px;margin:12px 0 6px}
   .sig-panel .thought{font-size:20px;margin:16px 0}
 }
+
+/* Career: a timeline down the side, pink buttons, highlighted story thread */
+.tl .chapter{position:relative;padding-left:36px}
+.tl .chapter .tl-node{position:absolute;left:0;top:55px;z-index:1;background:var(--paper);width:11px;height:11px}
+.tl .chapter.now .tl-node{background:var(--accent)}
+.tl .chapter:not(:last-child)::before{content:"";position:absolute;left:5px;top:60px;bottom:-60px;border-left:1px solid var(--ink)}
+.cbtn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;margin-top:0;font-style:normal;font-weight:400;text-decoration:none}
+.chapter-links{margin-top:14px}
+.next-line .cbtn{margin-left:10px;vertical-align:middle}
+.next-line .nl-text{background:linear-gradient(transparent 52%,#FBCFE8 52%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px}
+.citem .cbtn{margin-top:14px}
+.clinks{gap:14px;align-items:center}

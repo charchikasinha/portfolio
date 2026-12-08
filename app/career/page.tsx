@@ -7,8 +7,9 @@ import { careerIntro, chapters, creative } from '@/content/career';
 
 export const metadata: Metadata = { title: 'Career' };
 
+// Links on this page are pink buttons, like everywhere else on the site that you can click through.
 const A = ({ href, children }: { href: string; children: React.ReactNode }) =>
-  href.startsWith('#') ? <a className="u mono entry-link" href={href}>{children}</a> : <Link className="u mono entry-link" href={href}>{children}</Link>;
+  href.startsWith('#') ? <a className="mono play-btn cbtn" href={href}>{children}</a> : <Link className="mono play-btn cbtn" href={href}>{children}</Link>;
 
 export default function CareerPage() {
   return (
@@ -24,8 +25,9 @@ export default function CareerPage() {
         </div>
         <div className="journey-intro">{careerIntro.map((p, i) => <p key={i}>{p}</p>)}</div>
         <div className="tl">
-          {chapters.map(c => (
-            <article className="entry chapter" key={c.n}>
+          {chapters.map((c, i) => (
+            <article className={`entry chapter${i === chapters.length - 1 ? ' now' : ''}`} key={c.n}>
+              <span className={`dot tl-node${i === chapters.length - 1 ? ' pulse' : ''}`} aria-hidden="true" />
               <div className="mono entry-side">
                 <span>{c.n}</span>
                 <span className="muted">{c.years}</span>
@@ -48,7 +50,7 @@ export default function CareerPage() {
                   </div>
                 )}
                 {c.next && (
-                  <p className="next-line">→ {c.next.text}{c.next.link && <> <A href={c.next.link.href}>{c.next.link.label} →</A></>}</p>
+                  <p className="next-line"><span className="nl-text">→ {c.next.text}</span>{c.next.link && <> <A href={c.next.link.href}>{c.next.link.label} →</A></>}</p>
                 )}
               </div>
             </article>
@@ -65,14 +67,14 @@ export default function CareerPage() {
                 <h4>{c.title}</h4>
                 <div className="mono muted">{c.role}</div>
                 <p>{c.text}</p>
-                {'href' in c && c.href && <Link className="u mono entry-link" href={c.href}>See the project →</Link>}
+                {'href' in c && c.href && <Link className="mono play-btn cbtn" href={c.href}>See the project →</Link>}
               </div>
             ))}
           </div>
           <div className="clinks mono">
             {creative.links.map(l => 'external' in l && l.external
-              ? <a key={l.label} className="u" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
-              : <Link key={l.label} className="u" href={l.href}>{l.label} →</Link>)}
+              ? <a key={l.label} className="play-btn cbtn" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
+              : <Link key={l.label} className="play-btn cbtn" href={l.href}>{l.label} →</Link>)}
           </div>
         </section>
       </main>
