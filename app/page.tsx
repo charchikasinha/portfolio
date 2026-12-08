@@ -4,16 +4,15 @@ import NavLinks from '@/components/NavLinks';
 import ProjectRows from '@/components/ProjectRows';
 import Footer from '@/components/Footer';
 import { signals } from '@/content/signals';
-import { productProjects as projects } from '@/content/projects';
+import { productProjects as projects, previewOf } from '@/content/projects';
 import { site } from '@/content/site';
 
 export default function Home() {
   const currentSignal = signals[0];
   const previews: Record<string, string> = {};
   for (const p of projects) {
-    const h = p.page?.hero;
-    if (h?.kind === 'image') previews[p.slug] = h.src;
-    else if (h?.kind === 'video' && h.poster) previews[p.slug] = h.poster;
+    const src = previewOf(p);
+    if (src) previews[p.slug] = src;
   }
 
   return (

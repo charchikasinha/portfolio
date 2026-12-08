@@ -495,3 +495,12 @@ export const projects: Project[] = [
 
 export const productProjects = projects.filter(p => !p.creative);
 export const creativeProjects = projects.filter(p => p.creative);
+
+/** The small image shown when hovering a project in a list. */
+export function previewOf(p: Project): string | undefined {
+  const h = p.page?.hero;
+  if (!h) return undefined;
+  if (h.kind === 'image') return h.src;
+  if (h.kind === 'video') return h.poster;
+  return h.preview ?? h.items[0]?.src;
+}

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ProjectRows from '@/components/ProjectRows';
-import { productProjects as projects } from '@/content/projects';
+import { productProjects as projects, previewOf } from '@/content/projects';
 import { site } from '@/content/site';
 
 export const metadata: Metadata = { title: 'Projects' };
@@ -11,10 +11,8 @@ export const metadata: Metadata = { title: 'Projects' };
 export default function ProjectsPage() {
   const previews: Record<string, string> = {};
   for (const p of projects) {
-    const h = p.page?.hero;
-    if (h?.kind === 'image') previews[p.slug] = h.src;
-    else if (h?.kind === 'video' && h.poster) previews[p.slug] = h.poster;
-    else if (h?.kind === 'split') previews[p.slug] = h.preview ?? h.items[0]?.src;
+    const src = previewOf(p);
+    if (src) previews[p.slug] = src;
   }
   return (
     <>
