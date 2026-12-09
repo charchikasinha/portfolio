@@ -31,7 +31,7 @@ export default function DotArt({ mode = 'relief', src, ink = 'mono', inkColor = 
       ? { yaw: -0.45, pitch: 0.18 }
       : { yaw: ((pin ? -pin.lon : 0) - 40) * Math.PI / 180, pitch: 0.38 };
     let vy = 0;
-    let drag: { x: number; y: number } | null = null;
+    let drag: { x: number; y: number; startX: number; startY: number; axis: 'pending' | 'x' | 'both' } | null = null;
     let pts: Pt[] | null = null;
     let land: [number, number][] | null = null;
     let cols = density, aspect = 1.26, raf = 0;
@@ -64,18 +64,40 @@ export default function DotArt({ mode = 'relief', src, ink = 'mono', inkColor = 
       }).catch(() => { land = []; });
     }
 
-    const down = (e: PointerEvent) => { drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') {
+        drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, axis: 'pending' };
+      } else {
+        drag = { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, axis: 'both' };
+        cv.setPointerCapture(e.pointerId);
+      }
+    };
     const move = (e: PointerEvent) => {
       if (!drag) return;
+      if (drag.axis === 'pending') {
+        const totalDx = Math.abs(e.clientX - drag.startX);
+        const totalDy = Math.abs(e.clientY - drag.startY);
+        if (Math.hypot(totalDx, totalDy) < 6) return;
+        if (totalDy >= totalDx) {
+          // Vertical scroll gesture on touch — yield completely to native page scrolling
+          drag = null;
+          return;
+        }
+        drag.axis = 'x';
+        drag.x = e.clientX;
+        drag.y = e.clientY;
+        return;
+      }
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-      drag = { x: e.clientX, y: e.clientY };
+      drag.x = e.clientX;
+      drag.y = e.clientY;
       vy = dx * 0.006;
       if (mode === 'relief') {
         s.yaw = Math.max(-1.15, Math.min(1.15, s.yaw + vy));
-        s.pitch = Math.max(-0.7, Math.min(0.7, s.pitch - dy * 0.005));
+        if (drag.axis === 'both') s.pitch = Math.max(-0.7, Math.min(0.7, s.pitch - dy * 0.005));
       } else {
         s.yaw += vy;
-        s.pitch = Math.max(-1, Math.min(1, s.pitch + dy * 0.005));
+        if (drag.axis === 'both') s.pitch = Math.max(-1, Math.min(1, s.pitch + dy * 0.005));
       }
     };
     const up = () => { drag = null; };
