@@ -569,6 +569,18 @@ export default function BloomCanvas() {
   const [nextBatch, setNextBatch] = useState(WAVE_COUNTS[0]);
   const [isFull, setIsFull] = useState(false);
   const [stillMode, setStillMode] = useState(false);
+  const [returnHref, setReturnHref] = useState('/');
+
+  useEffect(() => {
+    try {
+      const saved = sessionStorage.getItem('charchika-bloom-return');
+      if (saved && saved.startsWith('/') && !saved.startsWith('/bloom')) {
+        setReturnHref(saved);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -1284,10 +1296,10 @@ export default function BloomCanvas() {
     >
       <div ref={hostRef} style={{ width: '100%', height: '100%', cursor: cursorStyle }} />
 
-      {/* Quiet corner back link to return to portfolio */}
+      {/* Quiet corner back link returning to whichever page the visitor came from */}
       {!stillMode && (
         <Link
-          href="/"
+          href={returnHref}
           className="mono muted"
           onPointerDown={(e) => e.stopPropagation()}
           style={{

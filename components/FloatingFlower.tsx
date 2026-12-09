@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 
 const STORAGE_KEY = 'charchika-bloom-charm-pos';
+const RETURN_KEY = 'charchika-bloom-return';
 
 export default function FloatingFlower() {
   const pathname = usePathname();
@@ -162,6 +163,11 @@ export default function FloatingFlower() {
 
       driftRaf.current = requestAnimationFrame(stepDrift);
     } else {
+      try {
+        sessionStorage.setItem(RETURN_KEY, pathname || '/');
+      } catch {
+        // ignore
+      }
       router.push('/bloom');
     }
   };
